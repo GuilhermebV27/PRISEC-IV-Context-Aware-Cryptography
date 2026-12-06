@@ -13,9 +13,9 @@ LATENCY_TOLERANCE_SCORE = {"High": 0.4, "Medium": 0.7, "Low": 1.0}
 THROUGHPUT_REQUIRED_SCORE = {"Low": 0.25, "Medium": 0.5, "High": 0.75, "Very High": 1.0}
 
 DUTY_CYCLE_WEIGHTS = {
-    "Sporadic":   {"setup": 0.33, "throughput": 0.33, "latency": 0.33},
-    "Periodic":   {"setup": 0.2,  "throughput": 0.4,  "latency": 0.4},
-    "Continuous": {"setup": 0.0,  "throughput": 0.5,  "latency": 0.5},
+    "Sporadic":   {"setup": 1/3, "throughput": 1/3, "latency": 1/3},
+    "Periodic":   {"setup": 0.2, "throughput": 0.4, "latency": 0.4},
+    "Continuous": {"setup": 0.0, "throughput": 0.5, "latency": 0.5},
 }
 
 
@@ -105,10 +105,9 @@ def application_fit(cipher_entry, device, packet_size_bytes: int, context,
 
     amort = amortization_factor(cipher_entry, device, packet_size_bytes)
     s_fit = setup_fit(amort)
-    w_setup_eff = base_weights["setup"] * amort
-    freed = base_weights["setup"] - w_setup_eff
-    w_throughput_eff = base_weights["throughput"] + freed / 2
-    w_latency_eff = base_weights["latency"] + freed / 2
+    w_setup_eff = base_weights["setup"]
+    w_throughput_eff = base_weights["throughput"]
+    w_latency_eff = base_weights["latency"]
 
     score = w_throughput_eff * t_fit + w_latency_eff * l_fit + w_setup_eff * s_fit
 
